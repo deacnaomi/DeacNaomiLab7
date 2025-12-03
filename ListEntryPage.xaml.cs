@@ -18,6 +18,7 @@ namespace DeacNaomiLab7
             listView.ItemsSource = await App.Database.GetShopListsAsync();
         }
 
+
         async void OnShopListAddedClicked(object sender, EventArgs e)
         {
             await Navigation.PushAsync(new ListPage
@@ -25,6 +26,16 @@ namespace DeacNaomiLab7
                 BindingContext = new ShopList()
             });
         }
+        async void OnChooseButtonClicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(
+                new ProductPage((ShopList)this.BindingContext)
+                {
+                    BindingContext = new Product()
+                }
+            );
+        }
+
 
         async void OnListViewItemSelected(object sender, SelectedItemChangedEventArgs e)
         {

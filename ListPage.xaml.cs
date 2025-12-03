@@ -19,6 +19,37 @@ namespace DeacNaomiLab7
             await App.Database.SaveShopListAsync(slist);
             await Navigation.PopAsync();
         }
+        private async void OnChooseButtonClicked(object sender, EventArgs e)
+        {
+            await Navigation.PushAsync(
+                new ProductPage((ShopList)this.BindingContext)
+                {
+                    BindingContext = new Product()
+                }
+            );
+        }
+
+        async void OnDeleteItemClicked(object sender, EventArgs e)
+        {
+            var product = listView.SelectedItem as Product;
+
+            if (product != null)
+            {
+                await App.Database.DeleteListProductAsync(product.ID);
+
+                var shopl = (ShopList)BindingContext;
+                listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+            }
+        }
+
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            var shopl = (ShopList)BindingContext;
+
+            listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
+        }
 
         async void OnDeleteButtonClicked(object sender, EventArgs e)
         {
